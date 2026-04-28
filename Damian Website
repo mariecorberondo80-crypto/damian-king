@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Damian King</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #111, #000);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Background glow effect */
+body::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: rgba(255,0,0,0.2);
+    filter: blur(120px);
+    animation: moveGlow 8s infinite alternate;
+}
+
+@keyframes moveGlow {
+    0% { transform: translate(-100px, -100px); }
+    100% { transform: translate(100px, 100px); }
+}
+
+/* Container */
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Profile */
+.profile {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 2px solid #ff0000;
+    box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+}
+
+/* Name */
+.name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 10px red, 0 0 20px red;
+}
+
+/* Status typing */
+.status {
+    font-size: 14px;
+    opacity: 0.8;
+    min-height: 20px;
+}
+
+/* Button */
+.btn {
+    padding: 10px 20px;
+    border: 1px solid red;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: red;
+    box-shadow: 0 0 20px red;
+}
+
+/* Music */
+.music {
+    margin-top: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<img src="https://via.placeholder.com/130" class="profile">
+
+<div class="name">DAMIAN KING</div>
+
+<div class="status" id="status"></div>
+
+<a href="#" class="btn">ENTER</a>
+
+<div class="music">
+    <iframe width="300" height="170"
+    src="https://www.youtube.com/embed/u7XjPmN-tHw?autoplay=1&mute=1"
+    frameborder="0"
+    allow="autoplay"
+    allowfullscreen>
+    </iframe>
+</div>
+```
+
+</div>
+
+<script>
+// Typing effect
+const text = "LOYAL SA WALA.";
+let i = 0;
+function type() {
+    if (i < text.length) {
+        document.getElementById("status").textContent += text.charAt(i);
+        i++;
+        setTimeout(type, 80);
+    }
+}
+type();
+</script>
+
+</body>
+</html>
